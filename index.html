@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aangan family app</title>
+<meta name="claude:search" content="Aangan family app: a full-screen mobile app demo for an intergenerational day centre where children and elders spend the day together. Parents check in status, read daily updates, message the centre and pick a plan with a mock UPI payment. Sample data only. Looks like a family childcare or eldercare parent app.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#27348b">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fc;--card:#eef0fa;--surface:#fff;--ink:#1b2040;--muted:#555e86;--brand:#27348b;--accent:#d9531e;--gold:#f2a93b;--line:#d3d8ee;--ok-bg:#caecc8;--ok:#17501a;--onbrand:#fff;--display:'Source Serif 4',Georgia,serif;--body:'Source Sans 3',Calibri,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e22;--card:#1a1f3a;--surface:#10132a;--ink:#e8ebf8;--muted:#a5acd0;--brand:#a3b2ff;--accent:#ff9466;--line:#2b3260;--ok-bg:#1f4a26;--ok:#bdf0bf;--onbrand:#10132a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e22;--card:#1a1f3a;--surface:#10132a;--ink:#e8ebf8;--muted:#a5acd0;--brand:#a3b2ff;--accent:#ff9466;--line:#2b3260;--ok-bg:#1f4a26;--ok:#bdf0bf;--onbrand:#10132a;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);display:flex;justify-content:center}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app{width:100%;max-width:480px;height:100%;background:var(--surface);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.12)}
+header{background:var(--brand);color:var(--onbrand);padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 12px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px/1 var(--display)}
+.brand svg{width:32px;height:32px}.brand em{display:block;font:400 11px var(--body);opacity:.85;margin-top:3px}
+#theme{background:transparent;border:1px solid currentColor;color:inherit;border-radius:99px;padding:4px 12px;font-size:13px}
+#pane{flex:1;overflow-y:auto;padding:14px 16px 20px}
+#pane h2{font:700 24px var(--display);color:var(--brand);margin:4px 0 14px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card b{font-size:17px}.card small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.pill{background:var(--ok-bg);color:var(--ok);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.warn{background:#f9dca4;color:#6b4300}
+.act{width:100%;border:0;border-radius:14px;padding:14px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;margin-top:4px}
+.act.sec{background:var(--brand);color:var(--onbrand)}
+.mini{border:1px solid var(--brand);background:transparent;color:var(--brand);border-radius:8px;padding:5px 12px;font-size:13px;font-weight:700}
+.mini[aria-pressed="true"]{background:var(--brand);color:var(--onbrand)}
+.tl{list-style:none;margin:0;padding:0}.tl li{margin-bottom:10px}
+.tl button{width:100%;text-align:left;background:var(--card);border:0;border-radius:14px;padding:12px 14px;color:var(--ink)}
+.tl b{display:block;font-size:16px}.tl span{font-size:13px;color:var(--muted)}.tl .more{display:none;margin-top:6px;font-size:14px}
+.tl button[aria-expanded="true"] .more{display:block}
+.photo{border-radius:14px;overflow:hidden;margin:0 0 10px}.photo svg{display:block;width:100%;height:auto}
+.opt{display:flex;justify-content:space-between;gap:8px;width:100%;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;margin-bottom:10px;color:var(--ink);text-align:left}
+.opt[aria-pressed="true"]{border-color:var(--brand);background:var(--card)}
+.opt span{font-size:13px;color:var(--muted);display:block}
+.total{display:flex;justify-content:space-between;font-weight:700;padding:8px 2px;font-size:18px}
+.note{color:var(--muted);font-size:13px;margin:6px 2px}
+nav{display:flex;border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 4px 9px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .ic{font-size:20px;line-height:1}
+nav button[aria-selected="true"]{color:var(--brand);box-shadow:inset 0 3px var(--accent)}
+#sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 -10px 30px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .25s;z-index:5}
+#sheet.open{transform:none}#sheet h3{margin:0 0 10px;font:700 18px var(--display);color:var(--brand)}
+.bub{background:var(--card);border-radius:14px;padding:9px 12px;font-size:14px;margin:0 0 8px;max-width:86%}.bub.me{background:var(--brand);color:var(--onbrand);margin-left:auto}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.close{float:right;border:0;background:none;font-size:26px;line-height:1;color:var(--muted)}
+.job{margin-top:4px}.path{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 44V22a19 19 0 0 1 38 0v22z" fill="#fff"/><circle cx="24" cy="13" r="3.2" fill="#f2a93b"/><circle cx="17" cy="25" r="4" fill="#27348b"/><rect x="12.5" y="30" width="9" height="14" rx="4" fill="#27348b"/><circle cx="31" cy="31" r="3" fill="#27348b"/><rect x="27.5" y="35" width="7" height="9" rx="3" fill="#27348b"/></svg><span>Aangan<em>Two generations. One courtyard.</em></span></div>
+  <button id="theme" type="button" aria-label="Switch light or dark mode">Light / dark</button>
+ </header>
+ <main id="pane" tabindex="0"></main>
+ <nav role="tablist" aria-label="App sections">
+  <button role="tab" data-t="home" aria-selected="true"><span class="ic">🏠</span>Home</button>
+  <button role="tab" data-t="update" aria-selected="false"><span class="ic">📋</span>Today</button>
+  <button role="tab" data-t="pay" aria-selected="false"><span class="ic">💳</span>Book &amp; pay</button>
+  <button role="tab" data-t="more" aria-selected="false"><span class="ic">✨</span>About</button>
+ </nav>
+ <div id="sheet" role="dialog" aria-label="Message the centre"></div>
+</div>
+<script>
+const pane=document.getElementById('pane'),sheet=document.getElementById('sheet');
+const S={tab:'home',seen:false,plan:'full',late:false,paid:false,chat:[],job:0};
+const PLANS={full:['Full day',12000,'Five days a week'],half:['Half day',7500,'Morning or afternoon'],three:['3-day week',7000,'Three fixed days']};
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+const UPD=[['10:00','Own zones','Aarav: letters and building blocks. Dadi: morning yoga.'],['12:30','Lunch','Both ate well. Dadi had less salt, as noted.'],['1:15','Rest','Aarav napped 1 hr 10 min. Dadi read in the quiet room.'],['3:30','Aangan hour','Dadi told a story from her childhood. Aarav drew it.']];
+const J=[['Trainee, month 1 to 3','Learn child safety, elder handling, first aid and hygiene. Work beside a caregiver. Paid from day one.'],['Caregiver','Own a small group of members each day, write the daily update and speak with families at pick-up.'],['Shift lead','Run a shift, coach new staff and handle emergencies. Can move on to manager with more training.']];
+const photo='<div class="photo" role="img" aria-label="Sample picture: a child drawing beside an elder"><svg viewBox="0 0 280 120"><rect width="280" height="120" fill="#f2a93b"/><circle cx="90" cy="48" r="20" fill="#fbe9c9"/><rect x="66" y="68" width="48" height="52" rx="14" fill="#7a4f9a"/><circle cx="190" cy="62" r="13" fill="#fbe9c9"/><rect x="174" y="76" width="32" height="44" rx="10" fill="#27348b"/><rect x="120" y="90" width="50" height="6" rx="3" fill="#fff"/></svg></div>';
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
+ let h='';
+ if(S.tab==='home'){
+  h=`<h2>Good evening, Priya</h2>
+  <div class="card"><div class="row"><b>Aarav, 5</b><span class="pill">Checked in 8:32</span></div><small>Mood: cheerful. Packed lunch not needed.</small></div>
+  <div class="card"><div class="row"><b>Dadi, 66</b><span class="pill">Checked in 8:32</span></div><small>BP noted. Medicine due at 1:00 pm.</small>
+   <div style="margin-top:10px"><button class="mini" id="seen" aria-pressed="${S.seen}">${S.seen?'Seen ✓':'Mark as seen'}</button></div></div>
+  <div class="card"><div class="row"><b>Pick-up</b><span class="pill warn">By 6:30 pm</span></div><small>Late pick-up can be added under Book &amp; pay.</small></div>
+  <button class="act" id="msg">Message the centre</button>`;
+ }else if(S.tab==='update'){
+  h=`<h2>Today's update</h2>${photo}<ul class="tl">${UPD.map((u,i)=>`<li><button aria-expanded="false" data-i="${i}"><b>${u[0]} · ${u[1]}</b><span>Tap for details</span><div class="more">${u[2]}</div></button></li>`).join('')}</ul><p class="note">Photo shared with consent. Sample picture.</p>`;
+ }else if(S.tab==='pay'){
+  const tot=PLANS[S.plan][1]+(S.late?600:0);
+  h=`<h2>Book and pay</h2>`+Object.entries(PLANS).map(([k,v])=>`<button class="opt" data-p="${k}" aria-pressed="${S.plan===k}"><div><b>${v[0]}</b><span>${v[2]}</span></div><b>${fmt(v[1])}</b></button>`).join('')+
+  `<button class="opt" id="late" aria-pressed="${S.late}"><div><b>Add late pick-up</b><span>Until 7:30 pm, sample fee</span></div><b>+₹600</b></button>
+  <div class="total"><span>Due 1 Jan</span><span>${fmt(tot)}</span></div>
+  ${S.paid?`<div class="card"><b>Demo only</b><small>No payment was taken. In the real app this would open your UPI app.</small></div><button class="act sec" id="again">Start again</button>`:`<button class="act" id="pay">Pay by UPI</button>`}`;
+ }else{
+  const j=J[S.job];
+  h=`<h2>About Aangan</h2>
+  <div class="card"><b>One safe courtyard</b><small>Children and elders have their own spaces, then share a supervised hour of stories, gardening and crafts. Open 8:30 to 6:30.</small></div>
+  <div class="card"><b>Pilot centre</b><small>35 members: 20 children and 15 elders. About 8 trained local caregivers.</small></div>
+  <div class="card job"><b>Careers</b><div class="path">${J.map((x,i)=>`<button class="mini" data-j="${i}" aria-pressed="${S.job===i}">${['Trainee','Caregiver','Shift lead'][i]}</button>`).join('')}</div><small><b style="font-size:14px">${j[0]}.</b> ${j[1]}</small></div>
+  <p class="note">Prototype for a class project. Names, times and fees are sample data. Nothing is saved or sent.</p>`;
+ }
+ pane.innerHTML=h;
+}
+function drawSheet(){
+ sheet.innerHTML=`<button class="close" id="x" aria-label="Close">×</button><h3>Message the centre</h3>
+ ${S.chat.length?S.chat.map(c=>`<div class="bub ${c[0]}">${c[1]}</div>`).join(''):'<div class="bub">Choose a quick message below.</div>'}
+ <div class="quick"><button class="mini" data-m="I will be 15 minutes late.">Running late</button><button class="mini" data-m="Please call me when you can.">Call me</button><button class="mini" data-m="Did Dadi take her medicine?">Medicine?</button></div>`;
+}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;sheet.classList.remove('open');render();pane.scrollTop=0}});
+pane.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='seen'){S.seen=!S.seen;render()}
+ else if(t.id==='msg'){drawSheet();sheet.classList.add('open')}
+ else if(t.dataset.i!==undefined){const o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!o);t.querySelector('span').textContent=o?'Tap for details':'Tap to close'}
+ else if(t.dataset.p){S.plan=t.dataset.p;S.paid=false;render()}
+ else if(t.id==='late'){S.late=!S.late;S.paid=false;render()}
+ else if(t.id==='pay'){S.paid=true;render()}
+ else if(t.id==='again'){S.paid=false;S.plan='full';S.late=false;render()}
+ else if(t.dataset.j!==undefined){S.job=+t.dataset.j;render()}
+});
+sheet.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='x'){sheet.classList.remove('open');return}
+ if(t.dataset.m){S.chat.push(['me',t.dataset.m],['',t.dataset.m.startsWith('Did')?'Yes, taken at 1:02 pm. (sample reply)':'Noted, thank you. (sample reply)']);drawSheet()}
+});
+document.getElementById('theme').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'});
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
